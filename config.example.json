@@ -1,0 +1,32 @@
+{
+  "log_level": "INFO",
+  "max_workers": 2,
+  "defaults": {
+    "mode": "copy",
+    "dry_run": true,
+    "run_on_start": true,
+    "require_mount": true,
+    "mount_check": "/home/ubuntu/pcloud",
+    "rclone_bin": "/usr/bin/rclone",
+    "create_empty_source_dirs": true
+  },
+  "jobs": [
+    {
+      "name": "my-service-uploads",
+      "source": "/srv/my-service/uploads",
+      "destination": "/home/ubuntu/pcloud/backups/my-service/uploads",
+      "interval": "5m",
+      "exclude": [
+        "*.tmp",
+        "cache/**"
+      ]
+    },
+    {
+      "name": "daily-config-backup",
+      "source": "/etc/my-service",
+      "destination": "/home/ubuntu/pcloud/backups/my-service/config",
+      "interval": "1d",
+      "mode": "copy"
+    }
+  ]
+}

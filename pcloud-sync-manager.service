@@ -1,0 +1,14 @@
+[Unit]
+Description=pCloud JSON sync manager
+After=network-online.target rclone-pcloud.service
+Wants=network-online.target rclone-pcloud.service
+
+[Service]
+Type=simple
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/.local/opt/pcloud-sync-manager/pcloud_sync_manager.py --config %h/.config/pcloud-sync-manager/config.json
+Restart=always
+RestartSec=20
+
+[Install]
+WantedBy=default.target
